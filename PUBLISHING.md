@@ -2,12 +2,12 @@
 
 ## 选对安装包
 
-本项目使用 Manifest V3。两个版本都把浏览器的普通新标签页替换为本地的 SZY 起始页，支持桌面版 Chrome 和 Microsoft Edge。安装一个版本即可。
+本项目使用 Manifest V3。两个版本都把浏览器的普通新标签页替换为本地的 SZY 起始页，支持桌面版 Chrome 和 Microsoft Edge。安装一个版本即可。下表中的文件由 `npm run build` 生成，首次构建见[从源码安装](./README.md#从源码安装)。
 
 | 用途 | 文件和解压目录 | 搜索方式 |
 | --- | --- | --- |
-| 自己安装，或在网站提供下载 | [plugin.zip](./plugin.zip)，已解压到 [release/personal](./release/personal/) | 保留六个搜索引擎和 Alt+1 至 Alt+6，不申请额外 API 权限 |
-| 送审 Chrome 和 Edge，或提前检查商店效果 | [SZYStartPage-store.zip](./release/SZYStartPage-store.zip)，已解压到 [release/store](./release/store/) | 申请 `search` 权限，调用浏览器默认搜索服务 |
+| 自己安装，或在网站提供下载 | `plugin.zip` 和 `release/personal/` | 保留六个搜索引擎和 Alt+1 至 Alt+6，不申请额外 API 权限 |
+| 送审 Chrome 和 Edge，或提前检查商店效果 | `release/SZYStartPage-store.zip` 和 `release/store/` | 申请 `search` 权限，调用浏览器默认搜索服务 |
 
 两个商店都上传 **SZYStartPage-store.zip** 原文件。压缩包根目录已有 `manifest.json`，无需再套目录。Chrome 要求提供网页搜索的新标签页扩展尊重用户已有的搜索设置并使用[浏览器搜索接口](https://developer.chrome.com/docs/extensions/reference/api/search)，详见[新标签页搜索政策](https://developer.chrome.com/docs/webstore/program-policies/quality-guidelines-faq)。两个商店包共用这一实现。扩展不会修改地址栏搜索引擎。
 
