@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>SZY起始页扩展隐私说明</title>
+    <style>
+      :root { color-scheme: light dark; font: 16px/1.85 system-ui, sans-serif; }
+      body { max-width: 44rem; margin: auto; padding: 3rem 1.4rem; }
+      h1, h2 { line-height: 1.4; }
+      h1 { font-size: 1.7rem; }
+      h2 { margin-top: 2rem; font-size: 1.2rem; }
+      a { color: inherit; text-underline-offset: 0.2em; }
+      li + li { margin-top: 0.7rem; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>SZY起始页扩展隐私说明</h1>
+      <p>SZY创新工作室 · 更新于 2026 年 12 月 13 日</p>
+      <p>本说明适用于 Microsoft Edge 和 Google Chrome 中的 SZY起始页扩展。它用本地页面替换新标签页，无需登录。扩展不读取浏览历史、浏览器收藏夹或其他标签页的内容，不内置广告或统计追踪服务。</p>
+      <h2>本机保存的内容</h2>
+      <p>外观与语言偏好、起始页内的书签、壁纸设置、上传的图片和最近一次成功获取的一言保存在当前浏览器配置文件的扩展本地存储中。它们不会同步到工作室服务器。搜索框的输入只保留在当前页面内，扩展不会保存搜索历史。</p>
+      <h2>什么时候会联网</h2>
+      <ul>
+        <li>默认壁纸、字体与内置图标均随扩展提供。启用「显示一言」时，简洁模式会从 <a href="https://developer.hitokoto.cn/sentence/" target="_blank" rel="noopener noreferrer">一言</a>获取短诗和出处。此请求不含书签或搜索词。可在设置的外观分区关闭。</li>
+        <li>选择 Bing 壁纸会访问 Bing 及图片来源。官方接口失败时会尝试设置中的镜像，默认是 60s.viki.moe。可以清空镜像地址。选择链接壁纸时会访问指定的图片服务器。切回默认壁纸或本地上传即可停止后续的远程壁纸请求。</li>
+        <li>提交搜索时，商店版通过浏览器搜索接口把搜索词交给当前默认搜索服务。自用版将搜索词交给在页面中选择的搜索引擎。扩展不会更改浏览器的默认搜索引擎。</li>
+        <li>使用翻译功能时，所选翻译服务会收到输入的文字或网址以及目标语言。网址翻译使用 Google 翻译。请勿提交密码、令牌或其他私密内容。</li>
+        <li>打开书签、网址或其他链接会访问对应网站。相关第三方可获得网络请求所需的信息，例如 IP 地址和浏览器信息，按其自身政策处理。</li>
+      </ul>
+      <h2>管理和删除</h2>
+      <p>可以在设置里查看和更改偏好、更换壁纸，或在书签管理中删除书签。在浏览器扩展管理页移除扩展可清除该扩展的本地数据。外部网站保存的数据需向对应服务管理。</p>
+      <p>扩展不向广告商发送用户数据。关于本扩展或隐私的问题，可通过<a href="https://www.szystudio.cn" target="_blank" rel="noopener noreferrer">SZY创新工作室</a>或<a href="https://github.com/SZYInnovationStudio/SZYStartPage/issues" target="_blank" rel="noopener noreferrer">项目反馈页</a>联系开发者。请勿在公开反馈中附上私人信息。</p>
+    </main>
+  </body>
+</html>

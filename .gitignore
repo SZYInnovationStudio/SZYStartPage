@@ -1,0 +1,16 @@
+node_modules
+dist
+/release/
+/plugin.zip
+dist-ssr
+/.screenshots/
+.env
+.env.*
+!.env.example
+*.local
+*.tsbuildinfo
+.DS_Store
+.vscode/*
+!.vscode/extensions.json
+.idea
+*.log

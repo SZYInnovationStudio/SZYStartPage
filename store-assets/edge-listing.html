@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SZY起始页 · Edge 商店清单填写助手</title>
+<style>
+*{box-sizing:border-box}body{max-width:1000px;margin:0 auto;padding:36px 20px 72px;background:#f2f5f2;color:#172e28;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}
+header{display:flex;align-items:center;gap:16px;margin-bottom:12px}header img{width:72px}h1,h2,p{margin:0}h1{font-size:clamp(21px,4vw,30px);letter-spacing:-.03em}h2{font-size:18px}p{margin:6px 0;color:#466159}
+section{margin-top:16px;background:white;border:1px solid #dae3dd;box-shadow:0 3px 8px #18332204;border-radius:16px;padding:20px}
+button{cursor:pointer;color:#165944;background:#edf4ee;border:1px solid #cfdfd4;padding:8px 13px;border-radius:9px;font:inherit;line-height:1.45}button:hover{border-color:#498466}button[aria-pressed=true],.primary{color:white;background:#185947;border-color:#185947}
+.row,nav{display:flex;flex-wrap:wrap;align-items:center;gap:9px}.row{justify-content:space-between}
+nav{position:sticky;z-index:1;top:0;background:#f2f5f2;padding:12px 0 0;box-shadow:0 10px 10px #f2f5f2}small{color:#4d655d;font-weight:400;font-size:14px}
+pre{margin:12px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;background:#f6f9f7;color:#1c302b;padding:14px;border-radius:9px;font:inherit;line-height:1.7;user-select:all}
+a{color:#11624b;text-underline-offset:3px}details{margin-top:12px}summary{cursor:pointer;color:#1b654e}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,188px),1fr));gap:14px;margin-top:14px}
+.gallery img{display:block;width:100%;height:auto;aspect-ratio:8/5;object-fit:contain;background:#f6f8f6;border-radius:9px;margin-bottom:5px}
+.gallery a{font-weight:600;text-decoration:none}.gallery small{display:block}.gallery button{margin-top:8px;width:100%;font-size:14px}
+#status{position:fixed;z-index:3;bottom:16px;left:50%;transform:translateX(-50%);border-radius:10px;background:#153b30;color:white;box-shadow:0 4px 15px #182c261a;padding:10px 18px;width:max-content;max-width:95%}#status:empty{display:none}
+</style>
+<header><img src="edge-logo.png" alt=""><div><small>SZY起始页 · 商店版 1.0.1</small><h1>Microsoft Edge 商店清单</h1></div></header>
+<p>若清单只有英语（美国），先保存现有草稿，在同一扩展的「程序包 / Packages」页上传新版商店 ZIP，核对版本为 1.0.1 或更高，保存并继续。回到清单，检查英语、简体中文、繁体中文和日语。已有四行时「添加语言」灰显属于正常情况。保留已有英文行，逐行补齐描述和徽标。</p>
+<p><button type="button" id="copyPackage">复制商店 ZIP 路径</button> <small>此页面仅提供填写素材，不会替你上传或提交。</small></p>
+<nav aria-label="文案语言"><button type="button" aria-pressed="true">英语（美国）</button><button type="button" aria-pressed="false">简体中文</button><button type="button" aria-pressed="false">繁体中文</button><button type="button" aria-pressed="false">日语</button></nav>
+<main>
+<section>
+<div class="row"><h2 id="descTitle"></h2><button class="primary" data-target="desc">复制完整说明</button></div>
+<p id="count"></p><pre id="desc"></pre>
+<details><summary>扩展名和简短说明如何处理</summary>
+<p>名称和简短说明由扩展包中的语言文件自动提供，以下为当前语言的预期内容。表格里的「描述」需要单独填写上面的长说明。</p>
+<pre id="shortName"></pre><pre id="shortText"></pre></details>
+</section>
+<section>
+<h2>搜索词 <small>选填</small></h2>
+<p>点一个词复制，贴到一个词条里并确认，再添加下一个。最多 7 项，每项最多 30 个字符，总计最多 21 个词。</p>
+<div id="words" class="row" style="justify-content:flex-start"></div>
+</section>
+<section>
+<h2>扩展徽标和促销磁贴</h2>
+<p>徽标必填，两张促销图选填。这三张图片不含文字，可使用后台的「复制到所有语言」。没有宣传视频时，YouTube 视频网址留空。</p>
+<div class="gallery" id="art"></div>
+</section>
+<section>
+<h2 id="shotTitle"></h2>
+<p>建议依次上传下面四张实图，均为 1280 × 800。点击预览可查看大图。选择文件时可把完整路径粘贴到文件名栏。</p>
+<div class="gallery" id="shots"></div>
+</section>
+<section>
+<div class="row"><h2>认证测试备注 <small>所有语言共用</small></h2><button class="primary" data-target="notes">复制英文备注</button></div>
+<p>逐个保存草稿并关闭语言详情。检查所有保留行显示「已完成」。点击清单右上角的「发布」进入提交页，粘贴下面的选填备注。最终确认发布会送审。</p>
+<pre id="notes" lang="en">No account or test credentials are required. Enable the extension, accept the new tab change if prompted, and press Ctrl+T. Enter a search term and press Enter. The default search provider opens in a separate tab via chrome.search.query. The extension does not change the default provider or startup settings.
+
+On the original tab, use the picture icon in the upper right to switch to Wallpaper mode. The search bar, shortcuts and quote disappear. Open another tab offline to check that the saved mode, wallpaper and clock still work. Use the magnifying glass to return to Simple mode. Open Settings to change the language or turn off “Show a quote” under Appearance. The optional quote is Chinese poetry in all interface languages.
+
+The built-in wallpaper, fonts and executable code are packaged locally. Online quotes and remote wallpapers load data or images only. Search, translation and external websites require a connection. No browser history or browser favorites permission is requested.</pre>
+</section>
+<section><h2>送审前检查</h2>
+<p>确认上传的是 SZYStartPage-store.zip。类别建议选「个性化」。网站和支持渠道只填实际可用的公开网址或支持邮箱。核对隐私政策网址可以在未登录时打开，政策说明与当前包的数据处理一致。确认拥有图片分发授权。</p>
+<p>「添加语言」只能选择安装包已声明、尚未列入清单的语言。若仍只有英语，请先确认后台已处理新版 ZIP。无需删除已填的英文行。</p>
+<a target="_blank" rel="noopener" href="https://learn.microsoft.com/zh-cn/microsoft-edge/extensions/publish/publish-extension#step-7-enter-store-listing-details-for-each-language">微软官方清单和提交说明 ↗</a></section>
+</main>
+<div id="status" role="status"></div>
+<script>
+const locales=[
+  {
+    "tag": "en-US",
+    "name": "英语（美国）",
+    "lang": "en",
+    "title": "SZY Start Page",
+    "short": "Replace your new tab with a clock, wallpapers, bookmarks and search. The clock, local images and bookmarks work offline.",
+    "words": [
+      "new tab",
+      "start page",
+      "bookmarks",
+      "wallpaper",
+      "clock",
+      "quick links",
+      "translation"
+    ],
+    "desc": "SZY Start Page replaces the new tab page in Microsoft Edge. See the time and date, open a favorite site or search with your current default search engine. Your browser’s startup settings and default search provider stay the same.\n\nKeep your most useful links close by. Add, pin and reorder shortcuts in the start page’s own bookmark list. Enter a web address to open it directly, or choose a language to translate text or a web page. Searches, translations and links open in separate tabs.\n\nFor a quieter view, switch to Wallpaper mode to hide the search bar, shortcuts and quote. Choose the built-in forest image, use your own photo or select a Bing wallpaper. Adjust the blur, font, glass effect and clock format. The interface supports English, Simplified Chinese, Traditional Chinese and Japanese.\n\nNo account is required. Preferences, shortcuts and uploaded wallpapers stay in this browser profile. The clock, built-in wallpaper and bookmark manager work offline. Searches, online translation, external sites and remote wallpapers need a connection. In Simple mode, Chinese poetry from Hitokoto is on by default. Turn off “Show a quote” in Settings under Appearance at any time."
+  },
+  {
+    "tag": "zh-CN",
+    "name": "简体中文",
+    "lang": "zh-CN",
+    "title": "SZY起始页",
+    "short": "用 SZY起始页替换浏览器新标签页，查看时间和日期、管理书签、搜索和翻译。时钟、本地壁纸和书签管理支持离线使用。",
+    "words": [
+      "新标签页",
+      "起始页",
+      "快捷书签",
+      "壁纸",
+      "时钟",
+      "一言",
+      "翻译"
+    ],
+    "desc": "安装 SZY起始页后，Microsoft Edge 的新标签页会显示时间、日期、搜索框和常用书签。你可以直接输入网址，也可以使用浏览器当前的默认搜索引擎查找内容。扩展会保留原来的启动设置和默认搜索引擎。\n\n把每天都要用的网站固定在搜索框下方，按自己的习惯调整顺序。需要翻译时，输入文字或网址，选择目标语言即可。搜索结果、翻译和书签都会在独立标签页打开，方便随时回到起始页。\n\n想安静地看时间时，切换到壁纸模式，搜索框、书签和一言就会隐藏。你可以使用内置的林间晨光壁纸，换上自己的照片，或选择 Bing 每日壁纸。字体、背景虚化、玻璃效果和时钟格式均可调整，界面支持简体中文、繁体中文、英语和日语。\n\n无需注册或登录。起始页书签、个人偏好和上传的壁纸保存在当前浏览器的本地配置中。断网时仍可查看时钟、使用本地壁纸和管理书签。网络搜索、在线翻译、外部网站及远程壁纸需要联网。简洁模式默认从一言获取诗词，可在「设置 → 外观」中关闭「显示一言」。"
+  },
+  {
+    "tag": "zh-TW",
+    "name": "繁体中文",
+    "lang": "zh-TW",
+    "title": "SZY起始頁",
+    "short": "用 SZY起始頁取代瀏覽器的新索引標籤頁面，查看時間和日期、管理書籤、搜尋及翻譯。離線時也能使用時鐘、本機桌布和書籤管理功能。",
+    "words": [
+      "新索引標籤",
+      "起始頁",
+      "書籤",
+      "桌布",
+      "時鐘",
+      "一言",
+      "翻譯"
+    ],
+    "desc": "安裝 SZY起始頁後，開啟 Microsoft Edge 的新索引標籤，就能查看時間、日期和常用書籤。你可以直接輸入網址，也可以使用瀏覽器目前的預設搜尋引擎尋找資料。擴充功能會保留原有的啟動設定及預設搜尋引擎。\n\n把經常造訪的網站釘選在搜尋框下方，依自己的習慣調整順序。需要翻譯時，輸入文字或網址，再選擇目標語言即可。搜尋結果、翻譯和書籤都會在其他索引標籤中開啟，方便隨時回到起始頁。\n\n切換到「壁紙模式」，就能隱藏搜尋框、書籤和詩句。你可以沿用內建的森林桌布、上傳自己的相片，或選擇 Bing 每日桌布。字型、背景模糊程度、玻璃效果與時鐘格式都能自行調整。介面支援繁體中文、簡體中文、英文和日文。\n\n無須註冊或登入。起始頁書籤、偏好設定及上傳的圖片都會儲存在本機的瀏覽器設定檔中。離線時仍能使用時鐘、本機桌布和書籤管理功能。網路搜尋、線上翻譯、外部網站和遠端圖片需要網路連線。簡潔模式預設會從一言取得中文詩詞，你可以在外觀設定中關閉這項功能。"
+  },
+  {
+    "tag": "ja-JP",
+    "name": "日语",
+    "lang": "ja",
+    "title": "SZY スタートページ",
+    "short": "新しいタブを時計、壁紙、ブックマーク、検索、翻訳が使えるスタートページに変更します。時計やローカルの壁紙、ブックマークの管理はオフラインでも利用できます。",
+    "words": [
+      "新しいタブ",
+      "スタートページ",
+      "ブックマーク",
+      "壁紙",
+      "時計",
+      "ショートカット",
+      "翻訳"
+    ],
+    "desc": "SZY Start Page は、Microsoft Edge の新しいタブに、時計、日付、検索ボックス、よく使うサイトを表示する拡張機能です。ブラウザーの起動時の設定や既定の検索エンジンは変更しません。\n\nよく使うサイトをスタートページのブックマークに追加し、好きな順番で並べ替えられます。検索ボックスに URL を入力すると、サイトを直接開けます。テキストやウェブページを翻訳したいときは、翻訳先の言語を選んでください。検索結果、翻訳、ブックマークはそれぞれ別のタブで開きます。\n\n壁紙モードに切り替えると、検索ボックス、ブックマーク、詩の表示が消え、時計と壁紙を楽しめます。内蔵の森の写真、自分の写真、Bing の日替わり画像から壁紙を選べます。背景のぼかし、ガラスの質感、フォント、時計の表示形式も調整できます。日本語、英語、簡体字中国語、繁体字中国語に対応しています。\n\nアカウントの登録は不要です。設定、スタートページのブックマーク、アップロードした画像はブラウザーのプロファイル内に保存されます。時計、ローカルの壁紙、ブックマークの管理はオフラインでも利用できます。検索、オンライン翻訳、外部サイトの閲覧、オンライン画像の取得にはインターネット接続が必要です。初期設定ではシンプルモードで一言（Hitokoto）から中国語の詩を取得します。外観の設定でオフにできます。"
+  }
+]
+const el=id=>document.getElementById(id)
+let timer
+function report(msg){el('status').textContent=msg;clearTimeout(timer);timer=setTimeout(()=>el('status').textContent='',1900)}
+async function copy(value){
+  try{await navigator.clipboard.writeText(value)}
+  catch{
+    const field=document.createElement('textarea')
+    field.value=value
+    document.body.append(field)
+    field.focus({preventScroll:true})
+    field.select()
+    const ok=document.execCommand('copy')
+    field.remove()
+    if(!ok){window.prompt('请按 Ctrl+C 手动复制',value);return}
+  }
+  report('已复制')
+}
+function pathFor(file){
+  const url=new URL(file,location.href)
+  if(url.protocol!=='file:')return url.href
+  const raw=decodeURIComponent(url.pathname)
+  return /^\/[a-z]:\//i.test(raw)?raw.slice(1).replaceAll('/',String.fromCharCode(92)):raw
+}
+function gallery(id,items){
+  el(id).replaceChildren(...items.map(([file,label,size])=>{
+    const box=document.createElement('div'),link=document.createElement('a'),img=document.createElement('img'),note=document.createElement('small'),button=document.createElement('button')
+    link.href=file;link.target='_blank';link.rel='noopener'
+    img.src=file;img.alt=label;note.textContent=size||file
+    link.append(img,label)
+    button.textContent='复制文件路径';button.onclick=()=>copy(pathFor(file))
+    box.append(link,note,button)
+    return box
+  }))
+}
+const tabs=[...document.querySelectorAll('nav button')]
+function render(i){
+  const l=locales[i]
+  tabs.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
+  el('descTitle').textContent=l.name+' · 描述'
+  el('desc').lang=l.lang
+  el('desc').textContent=l.desc
+  el('shortName').textContent=l.title
+  el('shortText').textContent=l.short
+  el('count').textContent='必填 · '+l.desc.length.toLocaleString('zh-CN')+' 个字符，符合 250 至 10,000 字符限制'
+  el('words').replaceChildren(...l.words.map(w=>{const b=document.createElement('button');b.textContent=w;b.onclick=()=>copy(w);return b}))
+  el('shotTitle').textContent=l.name+' · 屏幕截图'
+  const base=l.tag==='zh-CN'?'':l.tag+'/'
+  gallery('shots',[['newtab','1　新标签页'],['wallpaper','2　壁纸模式'],['settings','3　外观设置'],['bookmarks','4　书签管理']].map(([key,title])=>[base+key+'.png',title]))
+}
+tabs.forEach((b,i)=>b.onclick=()=>{render(i);window.scrollTo(0,0)})
+el('copyPackage').onclick=()=>copy(pathFor('../release/SZYStartPage-store.zip'))
+document.querySelectorAll('[data-target]').forEach(b=>b.onclick=()=>copy(el(b.dataset.target).textContent))
+gallery('art',[['edge-logo.png','扩展徽标 · 必填','300 × 300'],['promo-440.png','小型促销磁贴','440 × 280'],['promo-1400.png','大型促销磁贴','1400 × 560']])
+render(0)
+</script>
+</html>

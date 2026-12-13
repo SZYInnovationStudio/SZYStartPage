@@ -1,0 +1,10 @@
+@import './tokens.css';
+@import './base.css';
+@import './glass.css';
+@import './motion.css';
+
+/*
+ * 字体样式（fonts.css，206 个 @font-face）不放进这里：
+ * 它按 unicode-range 切片，体积约 190 KB，阻塞首屏不划算。
+ * main.ts 里用动态 import 单独加载，首帧先用系统字体，字形到位后 swap。
+ */

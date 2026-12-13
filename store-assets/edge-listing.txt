@@ -1,0 +1,111 @@
+SZY起始页 · Microsoft Edge 商店清单
+
+商店版 1.0.1 已声明美国英语、简体中文、繁体中文、日语。旧草稿中只有英语时，保存现有内容，在同一扩展的程序包页重新上传 release/SZYStartPage-store.zip。保存后回到清单核对四种语言，已有四行时无需点击「添加语言」。
+
+保留安装包自动带出的名称和简短说明。下方每种语言中，复制正文段落填入「描述」。搜索词单独添加。
+每种语言使用同一个 edge-logo.png 徽标，可选上传 promo-440.png、promo-1400.png。
+建议按 newtab.png、wallpaper.png、settings.png、bookmarks.png 的顺序选择对应语言的截图。YouTube 视频网址可以留空。
+
+英语（美国） · en-US
+
+SZY Start Page replaces the new tab page in Microsoft Edge. See the time and date, open a favorite site or search with your current default search engine. Your browser’s startup settings and default search provider stay the same.
+
+Keep your most useful links close by. Add, pin and reorder shortcuts in the start page’s own bookmark list. Enter a web address to open it directly, or choose a language to translate text or a web page. Searches, translations and links open in separate tabs.
+
+For a quieter view, switch to Wallpaper mode to hide the search bar, shortcuts and quote. Choose the built-in forest image, use your own photo or select a Bing wallpaper. Adjust the blur, font, glass effect and clock format. The interface supports English, Simplified Chinese, Traditional Chinese and Japanese.
+
+No account is required. Preferences, shortcuts and uploaded wallpapers stay in this browser profile. The clock, built-in wallpaper and bookmark manager work offline. Searches, online translation, external sites and remote wallpapers need a connection. In Simple mode, Chinese poetry from Hitokoto is on by default. Turn off “Show a quote” in Settings under Appearance at any time.
+
+搜索词（逐项添加）
+new tab
+start page
+bookmarks
+wallpaper
+clock
+quick links
+translation
+
+截图文件夹
+store-assets/en-US
+
+────────────────────────────
+
+简体中文 · zh-CN
+
+安装 SZY起始页后，Microsoft Edge 的新标签页会显示时间、日期、搜索框和常用书签。你可以直接输入网址，也可以使用浏览器当前的默认搜索引擎查找内容。扩展会保留原来的启动设置和默认搜索引擎。
+
+把每天都要用的网站固定在搜索框下方，按自己的习惯调整顺序。需要翻译时，输入文字或网址，选择目标语言即可。搜索结果、翻译和书签都会在独立标签页打开，方便随时回到起始页。
+
+想安静地看时间时，切换到壁纸模式，搜索框、书签和一言就会隐藏。你可以使用内置的林间晨光壁纸，换上自己的照片，或选择 Bing 每日壁纸。字体、背景虚化、玻璃效果和时钟格式均可调整，界面支持简体中文、繁体中文、英语和日语。
+
+无需注册或登录。起始页书签、个人偏好和上传的壁纸保存在当前浏览器的本地配置中。断网时仍可查看时钟、使用本地壁纸和管理书签。网络搜索、在线翻译、外部网站及远程壁纸需要联网。简洁模式默认从一言获取诗词，可在「设置 → 外观」中关闭「显示一言」。
+
+搜索词（逐项添加）
+新标签页
+起始页
+快捷书签
+壁纸
+时钟
+一言
+翻译
+
+截图文件夹
+store-assets
+
+────────────────────────────
+
+繁体中文 · zh-TW
+
+安裝 SZY起始頁後，開啟 Microsoft Edge 的新索引標籤，就能查看時間、日期和常用書籤。你可以直接輸入網址，也可以使用瀏覽器目前的預設搜尋引擎尋找資料。擴充功能會保留原有的啟動設定及預設搜尋引擎。
+
+把經常造訪的網站釘選在搜尋框下方，依自己的習慣調整順序。需要翻譯時，輸入文字或網址，再選擇目標語言即可。搜尋結果、翻譯和書籤都會在其他索引標籤中開啟，方便隨時回到起始頁。
+
+切換到「壁紙模式」，就能隱藏搜尋框、書籤和詩句。你可以沿用內建的森林桌布、上傳自己的相片，或選擇 Bing 每日桌布。字型、背景模糊程度、玻璃效果與時鐘格式都能自行調整。介面支援繁體中文、簡體中文、英文和日文。
+
+無須註冊或登入。起始頁書籤、偏好設定及上傳的圖片都會儲存在本機的瀏覽器設定檔中。離線時仍能使用時鐘、本機桌布和書籤管理功能。網路搜尋、線上翻譯、外部網站和遠端圖片需要網路連線。簡潔模式預設會從一言取得中文詩詞，你可以在外觀設定中關閉這項功能。
+
+搜索词（逐项添加）
+新索引標籤
+起始頁
+書籤
+桌布
+時鐘
+一言
+翻譯
+
+截图文件夹
+store-assets/zh-TW
+
+────────────────────────────
+
+日语 · ja-JP
+
+SZY Start Page は、Microsoft Edge の新しいタブに、時計、日付、検索ボックス、よく使うサイトを表示する拡張機能です。ブラウザーの起動時の設定や既定の検索エンジンは変更しません。
+
+よく使うサイトをスタートページのブックマークに追加し、好きな順番で並べ替えられます。検索ボックスに URL を入力すると、サイトを直接開けます。テキストやウェブページを翻訳したいときは、翻訳先の言語を選んでください。検索結果、翻訳、ブックマークはそれぞれ別のタブで開きます。
+
+壁紙モードに切り替えると、検索ボックス、ブックマーク、詩の表示が消え、時計と壁紙を楽しめます。内蔵の森の写真、自分の写真、Bing の日替わり画像から壁紙を選べます。背景のぼかし、ガラスの質感、フォント、時計の表示形式も調整できます。日本語、英語、簡体字中国語、繁体字中国語に対応しています。
+
+アカウントの登録は不要です。設定、スタートページのブックマーク、アップロードした画像はブラウザーのプロファイル内に保存されます。時計、ローカルの壁紙、ブックマークの管理はオフラインでも利用できます。検索、オンライン翻訳、外部サイトの閲覧、オンライン画像の取得にはインターネット接続が必要です。初期設定ではシンプルモードで一言（Hitokoto）から中国語の詩を取得します。外観の設定でオフにできます。
+
+搜索词（逐项添加）
+新しいタブ
+スタートページ
+ブックマーク
+壁紙
+時計
+ショートカット
+翻訳
+
+截图文件夹
+store-assets/ja-JP
+
+────────────────────────────
+
+认证测试备注（选填，所有语言共用）
+
+No account or test credentials are required. Enable the extension, accept the new tab change if prompted, and press Ctrl+T. Enter a search term and press Enter. The default search provider opens in a separate tab via chrome.search.query. The extension does not change the default provider or startup settings.
+
+On the original tab, use the picture icon in the upper right to switch to Wallpaper mode. The search bar, shortcuts and quote disappear. Open another tab offline to check that the saved mode, wallpaper and clock still work. Use the magnifying glass to return to Simple mode. Open Settings to change the language or turn off “Show a quote” under Appearance. The optional quote is Chinese poetry in all interface languages.
+
+The built-in wallpaper, fonts and executable code are packaged locally. Online quotes and remote wallpapers load data or images only. Search, translation and external websites require a connection. No browser history or browser favorites permission is requested.

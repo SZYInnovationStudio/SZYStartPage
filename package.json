@@ -1,0 +1,30 @@
+{
+  "name": "szy-start-page",
+  "private": true,
+  "version": "1.0.1",
+  "description": "SZY起始页 — 现代、简洁、克制的纯前端浏览器起始页",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "npm run build:extension && vite build",
+    "build:extension": "vue-tsc --noEmit && node scripts/build-extensions.mjs",
+    "build:web": "vue-tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "test": "npm run build && node --test tests/start-page.test.mjs",
+    "test:extension": "node --test tests/extension.test.mjs",
+    "typecheck": "vue-tsc --noEmit",
+    "fonts": "python3 scripts/build-fonts.py"
+  },
+  "dependencies": {
+    "vue": "^3.5.13"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "@vitejs/plugin-vue": "^5.2.1",
+    "fflate": "^0.8.4",
+    "playwright-core": "^1.66.0",
+    "typescript": "~5.7.2",
+    "vite": "^6.0.5",
+    "vue-tsc": "^2.2.0"
+  }
+}

@@ -1,0 +1,334 @@
+/*
+ * 动效：iOS 弹簧，但克制。
+ * 进入/展开统一用 cubic-bezier(0.32, 0.72, 0, 1)（接近临界阻尼，前段快、收尾稳），
+ * 退出/收起用 --ease-in（先慢后快），颜色、透明度这类状态过渡用 --ease-in-out。
+ * 按压反馈用 cubic-bezier(0.34, 1.56, 0.64, 1)，幅度控制在几乎不可察觉。
+ * 首屏仅渐显一次，不做循环装饰动画。
+ */
+
+/* 在已渲染的页面上淡出底色，避免整页透明度影响玻璃采样。无需等待网络或字体。 */
+@media (prefers-reduced-motion: no-preference) {
+  #app[data-v-app]::after {
+    content: '';
+    position: fixed;
+    inset: 0;
+    z-index: 60;
+    pointer-events: none;
+    background: var(--page-bg);
+    opacity: 0;
+    animation: page-reveal 620ms cubic-bezier(0.28, 0.08, 0.26, 1) backwards;
+  }
+
+  @keyframes page-reveal {
+    from { opacity: 1; }
+    to { opacity: 0; }
+  }
+}
+
+/* ── 弹窗 / 底部抽屉 ─────────────────────────────────────── */
+/* 遮罩与玻璃是兄弟节点。淡入只作用在面板本身，避免父层透明度在收尾时改变背景采样。 */
+.dialog-dim-enter-active {
+  transition: opacity 240ms cubic-bezier(0.25, 0.55, 0.35, 1);
+}
+.dialog-dim-leave-active {
+  transition: opacity 200ms ease-out;
+  pointer-events: none;
+}
+.dialog-dim-enter-from,
+.dialog-dim-leave-to,
+.dialog-fade-enter-from,
+.dialog-fade-leave-to {
+  opacity: 0;
+}
+
+.dialog-fade-enter-active {
+  transition:
+    opacity 210ms ease-out,
+    transform 340ms var(--ease-spring);
+}
+.dialog-fade-leave-active {
+  pointer-events: none;
+  transition:
+    opacity 170ms ease-in,
+    transform 190ms ease-in;
+}
+
+.dialog-fade-enter-from {
+  transform: translateY(9px) scale(0.983);
+}
+.dialog-fade-leave-to {
+  transform: translateY(5px) scale(0.99);
+}
+
+@media (max-width: 720px) and (prefers-reduced-motion: no-preference) {
+  .dialog-fade-enter-from,
+  .dialog-fade-leave-to {
+    opacity: 1;
+    transform: translateY(100%);
+  }
+}
+
+/* ── 下拉菜单 ─────────────────────────────────────────────── */
+.menu-pop-enter-active {
+  transition:
+    opacity 180ms ease-out,
+    transform 250ms var(--ease-spring);
+}
+
+.menu-pop-leave-active {
+  pointer-events: none;
+  transition:
+    opacity 140ms ease-in,
+    transform 140ms ease-in;
+}
+
+.menu-pop-enter-from,
+.menu-pop-leave-to {
+  opacity: 0;
+  transform: translateY(-4px) scale(0.988);
+}
+
+/* ── 模式切换：时间在两种布局之间连续变形（FLIP 由 App.vue 用 WAAPI 驱动），
+      搜索框与书签栏原地淡出 / 淡入；退场时固定在原位，不参与新布局 ── */
+.stage > .home-leave-active {
+  position: fixed;
+  inset: var(--exit-top) auto auto var(--exit-left);
+  width: var(--exit-width);
+  transform: none;
+  transition: none;
+  pointer-events: none;
+}
+
+/* 父容器若半透明，会隔断 backdrop-filter 对壁纸的采样。只过渡玻璃本身和独立标题。 */
+.home-enter-active {
+  --home-delay: 75ms;
+  --home-fade: calc(var(--home-enter) - var(--home-delay)) ease var(--home-delay);
+}
+.home-leave-active {
+  --home-fade: var(--home-leave) ease-out;
+}
+.stage > :is(.home-enter-active, .home-leave-active) :is(.search__pill, .hint, .shortcut__lens, .shortcut__title) {
+  transition: opacity var(--home-fade);
+}
+:is(.home-enter-from, .home-leave-to) :is(.search__pill, .hint, .shortcut__lens, .shortcut__title) {
+  opacity: 0;
+}
+
+/* ── 壁纸交叉淡入：来源切换、柔焦遮罩开关 ─────────────────── */
+.wall-enter-from,
+.wall-leave-to {
+  opacity: 0;
+}
+
+/* ── 设置面板：条件行折叠（.fold 的布局在 SettingsDialog 里） ── */
+.fold-enter-from,
+.fold-leave-to {
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transform: translateY(-5px);
+}
+
+/* ── 纯透明度过渡：提示、空状态、说明文字 ─────────────────── */
+.fade-enter-active {
+  transition: opacity var(--dur-base) var(--ease-spring);
+}
+
+.fade-leave-active {
+  transition: opacity var(--dur-fast) var(--ease-in);
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* ── 书签列表：换位用 TransitionGroup 的 FLIP 位移 ─────────
+   .bm-move 必须压过 .bm__row 自己的 hover 过渡，所以两条规则放在同一处、后者在前者之后。
+   新增 / 删除的高度折叠见 lib/collapse.ts。 */
+.bm__row {
+  transition: background-color var(--dur-fast) var(--ease-spring);
+}
+
+.bm-move {
+  transition:
+    transform var(--dur-base) var(--ease-spring),
+    background-color var(--dur-fast) var(--ease-spring);
+}
+
+/* ── 右上角按钮图标切换：缩小淡出，再放大淡入 ─────────────── */
+.icon-swap-enter-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-spring),
+    transform var(--dur-base) var(--ease-spring);
+}
+
+.icon-swap-leave-active {
+  transition:
+    opacity var(--dur-fast) var(--ease-in),
+    transform var(--dur-fast) var(--ease-in);
+}
+
+.icon-swap-enter-from,
+.icon-swap-leave-to {
+  opacity: 0;
+  transform: scale(0.6);
+}
+
+/* ── 「直接访问」提示条：用 grid 行高过渡，不挤压也不跳动 ── */
+.hint-row {
+  display: grid;
+  grid-template-rows: 0fr;
+  transition: grid-template-rows var(--dur-base) var(--ease-spring);
+}
+
+.hint-row.is-visible {
+  grid-template-rows: 1fr;
+}
+
+.hint-row > div {
+  overflow: hidden;
+  min-height: 0;
+}
+
+/* ── 分段控件滑块 ─────────────────────────────────────────── */
+.seg__thumb {
+  transition: transform 230ms var(--ease-spring);
+}
+
+.switch__thumb {
+  transition: transform 200ms var(--ease-spring);
+}
+
+:root {
+  --reveal: 320ms var(--ease-spring);
+  --dismiss: 220ms var(--ease-spring);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .wall-enter-active {
+    transition: opacity 460ms ease;
+  }
+
+  .wall-leave-active {
+    transition: opacity 340ms ease 120ms;
+  }
+
+  .fold-enter-active {
+    transition:
+      grid-template-rows var(--reveal),
+      opacity 200ms ease-out,
+      transform var(--reveal);
+  }
+
+  .fold-leave-active {
+    transition:
+      grid-template-rows var(--dismiss),
+      opacity 150ms ease-in,
+      transform var(--dismiss);
+  }
+
+  /* 第一次打开时内容和选中标记跟随面板入场，换分区时才滑动。 */
+  .settings-content.has-switched .settings-tabs::before {
+    transition:
+      transform 340ms var(--ease-spring),
+      width 340ms var(--ease-spring);
+  }
+
+  .settings-content.has-switched [role='tabpanel'] {
+    animation: change-section var(--reveal);
+  }
+
+  .form-message,
+  .upload-field,
+  .wallpaper-form,
+  .preview-bookmarks {
+    animation: reveal-detail var(--reveal);
+  }
+
+  @keyframes change-section {
+    from {
+      opacity: 0;
+      transform: translateX(calc(var(--direction) * 12px));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes reveal-detail {
+    from {
+      opacity: 0;
+      transform: translateY(6px);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+}
+
+/* ── 尊重 reduced-motion：移除位移与 overshoot，只保留透明度渐变 ── */
+@media (prefers-reduced-motion: reduce) {
+  html *,
+  html *::before,
+  html *::after {
+    animation: none !important;
+    transition-property: opacity, color, background-color !important;
+    transition-duration: 100ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .dialog-fade-enter-active,
+  .dialog-fade-leave-active,
+  .menu-pop-enter-active,
+  .menu-pop-leave-active,
+  .icon-swap-enter-active,
+  .icon-swap-leave-active {
+    transition: opacity var(--dur-fast) var(--ease-in-out);
+  }
+
+  .home-enter-active { --home-delay: 0ms; }
+
+  .wall-enter-active,
+  .wall-leave-active,
+  .fold-enter-active,
+  .fold-leave-active {
+    transition: opacity 100ms ease;
+  }
+
+  .fold-enter-from, .fold-leave-to,
+  .dialog-fade-enter-from,
+  .dialog-fade-leave-to,
+  .menu-pop-enter-from,
+  .menu-pop-leave-to,
+  .icon-swap-enter-from,
+  .icon-swap-leave-to {
+    transform: none;
+  }
+
+  .glass--interactive,
+  .icon-btn,
+  .btn {
+    transition:
+      opacity var(--dur-fast) var(--ease-in-out),
+      background-color var(--dur-fast) var(--ease-in-out),
+      color var(--dur-fast) var(--ease-in-out);
+  }
+
+  .glass--interactive:active,
+  .icon-btn:not(:disabled):active,
+  .btn:not(:disabled):active {
+    transform: none;
+  }
+
+  /* 位移型过渡直接关闭：滑块瞬移到目标位置 */
+  .seg__thumb,
+  .switch__thumb,
+  .hint-row,
+  .bm-move {
+    transition: none;
+  }
+}

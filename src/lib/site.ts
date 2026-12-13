@@ -1,0 +1,5 @@
+export const studioUrl = 'https://www.szystudio.cn'
+export const repositoryUrl = 'https://github.com/SZYInnovationStudio/SZYStartPage'
+export const storeBuild = import.meta.env.MODE === 'store'
+export const extensionBuild = storeBuild || import.meta.env.MODE === 'extension'
+export const pluginUrl = extensionBuild ? '' : location.protocol === 'file:' ? './plugin.zip' : '/plugin.zip'
